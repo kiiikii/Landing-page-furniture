@@ -5,20 +5,35 @@ import {postSubsEmail} from "../services/apis";
 export default function CtaContainer() {
   const [email, setEmail] = useState("")
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [statusMsg, setStatusMsg] = useState({ type: "", text: "" });
+
+  const sanitizeInput = (str) => {
+    return str.trim().replace(/[<>"/\\|?*]/g, ""); 
+  };
+
+  const validateEmail = (email) => {
+    return String(email)
+      .toLowerCase()
+      .match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);}
 
   const handleSubscribe = async (e) => {
     e.preventDefault()
-    setLoading(true)
-    setError(null)
+    const cleanEmail = sanitizeInput(email);
+    if (!validateEmail(cleanEmail)) {
+      setStatusMsg({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
+    setLoading(true);
+    setStatusMsg({ type: "", text: "" });
 
     try {
-      await postSubsEmail({email: email})
-      alert('Subs Success')
-      setEmail("")
+      await postSubsEmail({ email: cleanEmail });
+      setStatusMsg({ type: "success", text: "Subscription successful!" });
+      setEmail(""); // Reset input
     } catch (err) {
-      setError(err.response?.data || {message: "Something Went Wrong"})
-      console.error("Subs Failed", err)
+      const errorText = err.response?.data?.message || "Something went wrong.";
+      setStatusMsg({ type: "error", text: errorText });
     } finally {
       setLoading(false)
     }
@@ -75,10 +90,12 @@ export default function CtaContainer() {
           </button>
         </form>
 
-        {error && (
-          <p className="absolute left-11.25 md:left-190 top-53.75 md:top-90 text-red-200 text-[10px] md:text-sm bg-black/20 px-2 rounded">
-            {error.message}
-          </p>
+        {statusMsg.text && (
+          <div className={`absolute left-11.25 md:left-190 top-53.75 md:top-90 px-3 py-1 rounded text-[12px] md:text-sm ${
+            statusMsg.type === "error" ? "bg-red-500/80 text-white" : "bg-green-500/80 text-white"
+          }`}>
+            {statusMsg.text}
+          </div>
         )}
       </div>
     </section>
