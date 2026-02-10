@@ -1,29 +1,26 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './App.css'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import HeroContainer from './containers/HeroContainer'
-import AboutContainer from './containers/AboutContainer';
-import NewInStoreContainer from './containers/NewInStoreContainer';
-import BestManufacturerContainer from './containers/BestManufacturerContainer';
-import ProductsContainer from './containers/ProductsContainer';
-import TestimonialsContainer from './containers/TestimonialsContainer';
-import CtaContainer from './containers/CtaContainer';
-import Footers from './components/Footers';
+import About from './components/About'
+import Best from './components/Best'
+import Footers from './components/common/Footers'
+import Hero from './components/Hero'
+import NewInStore from './components/NewInStore'
+import Products from './components/Products'
+import Subscribe from './components/Subscribe'
+import Tesimonials from './components/Tesimonials'
 
 function App() {
-  const queryClient = new QueryClient();
+  
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Landing Page goes here */}
-      <HeroContainer />
-      <AboutContainer />
-      <NewInStoreContainer />
-      <BestManufacturerContainer />
-      <ProductsContainer />
-      <TestimonialsContainer />
-      <CtaContainer />
+    <>
+      <Hero />
+      <About />
+      <NewInStore />
+      <Best />
+      <Products />
+      <Tesimonials />
+      <Subscribe />
       <Footers />
-    </QueryClientProvider>
+    </>
   )
 }
 

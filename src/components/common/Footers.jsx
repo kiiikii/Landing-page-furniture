@@ -5,7 +5,7 @@ export default function Footers() {
   const CurrentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full bg-[#23262F] text-white font-inter overflow-hidden h-251.5 md:h-128.25">
+    <footer className="relative w-full bg-[#23262F] text-white font-inter overflow-hidden h-251.5 md:h-128.25 -mt-86 md:-mt-30">
       <div className="max-w-360 mx-auto px-6 md:px-37.5 pt-10 md:pt-20">
         {/* Header footer */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 md:mb-15">

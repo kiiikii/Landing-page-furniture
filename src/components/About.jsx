@@ -1,57 +1,44 @@
 import React from "react";
 import useCategory from "../hooks/useCategory";
+import { FaCheckCircle } from "react-icons/fa";
 
-const CheckIcon = () => (
-  <svg
-    width="16"
-    height="12"
-    viewBox="0 0 16 12"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M1 7L5 11L15 1"
-      stroke="white"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export default function About() {
+  const { cats, isLoading, isError } = useCategory();
 
-export default function AboutContainer() {
-  const { data: categories = [] } = useCategory();
-const categoryList = Array.isArray(categories) ? categories : (categories?.data || []);
+  if (isLoading)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white">
+        Loading...
+      </div>
+    );
+  if (isError)
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        Error: {isError}
+      </div>
+    );
 
-const aboutImage = categoryList.find(
-    (item) => item.title === "Chair"
-  )?.image || 'https://ik.imagekit.io/lumoshiveAcademy/Furniture/chair.webp';
+  // * variable disini itu untuk mengambil data dari api namun hanya pada array pertama saja / 0 karna gambarnya ada disana
+  const imgFirst = cats?.[0];
+
+  console.log("Data diambil:", imgFirst);
 
   return (
     <section
       id="about"
-      className="relative w-full bg-white py-20 md:py-32 px-6 overflow-hidden"
+      className="relative w-full bg-white py-20 md:py-32 px-6 overflow-hidden -top-40"
     >
-      <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-24">
-        {/* Kolom untuk gambar  */}
-        <div className="order-2 md:order-1 relative w-full md:w-[554px] flex justify-center">
-          {/* <div className="absolute w-[340px] md:w-[554px] h-[270px] md:h-[443px] bg-[#EAEEF3] rounded-lg -z-0 translate-y-4 md:translate-y-8" /> */}
-
-          {/* Fetching Image  */}
-          <div className="relative z-10 w-[340px] md:w-[554px] h-[270px] md:h-[443px] overflow-hidden rounded-lg shadow-lg">
+      <div className="max-w-310 mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-24">
+        {/* disini untuk gambar */}
+        <div className="order-2 md:order-1 relative w-full md:w-138.5 flex justify-center">
+          {/* disini kita lakukan fetch data imagenya */}
+          <div className="relative z-10 w-85 md:w-138.5 h-67.5 md:h-110.75 overflow-hidden rounded-lg shadow-lg">
             <img
-              src={
-                aboutImage ||
-                "https://ik.imagekit.io/lumoshiveAcademy/Furniture/chair.webp"
-              }
-              alt="About Furniture"
-              className="w-full h-full object-cover scale-110"
-              onError={(e) => {
-                e.target.src =
-                  "https://ik.imagekit.io/lumoshiveAcademy/Furniture/chair.webp";
-              }}
+              src={imgFirst?.image}
+              alt={imgFirst?.title}
+              className="w-full h-full object-cover scale-110 mt-6"
             />
-            <div className="relative z-10 w-[340px] md:w-[554px] h-[270px] md:h-[443px] overflow-hidden rounded-lg shadow-lg" />
+            <div className="relative z-10 w-85 md:w-138.5 h-67.5 md:h-110.75 overflow-hidden rounded-lg shadow-lg" />
           </div>
         </div>
 
@@ -66,12 +53,11 @@ const aboutImage = categoryList.find(
             <br className="hidden md:block" /> business management system.
           </p>
 
-          {/* List Item */}
           <div className="flex flex-col gap-8 mt-4">
             {/* Item 1 */}
             <div className="flex gap-4 items-start">
               <div className="mt-1 w-6 h-6 md:w-8 md:h-8 flex items-center justify-center rounded-full bg-[#23262F] text-white">
-                <CheckIcon />
+                <FaCheckCircle />
               </div>
               <div>
                 <h4 className="text-[#23262F] text-base md:text-xl font-semibold mb-2">
@@ -86,7 +72,7 @@ const aboutImage = categoryList.find(
           </div>
           <div className="flex gap-4 items-start">
             <div className="mt-1 w-6 h-6 md:w-8 md:h-8 flex items-center justify-center rounded-full bg-[#23262F] text-white">
-              <CheckIcon />
+              <FaCheckCircle />
             </div>
             <div>
               <h4 className="text-[#23262F] text-base md:text-xl font-semibold mb-2">
